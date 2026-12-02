@@ -1,0 +1,37 @@
+name: Contact Ann
+description: Ask a question, request my résumé, or get in touch about my work.
+title: "[Contact] "
+labels: ["contact"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reaching out! This form is public, so please don't include a phone number or private details.
+        I'll reply here on GitHub, or tell me another way to reach you below.
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What's this about?
+      options:
+        - Request my résumé
+        - A question about a project
+        - A job or internship opportunity
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Your name and organization
+      placeholder: "e.g. Jordan Lee, Acme Health"
+  - type: textarea
+    id: message
+    attributes:
+      label: Your message
+    validations:
+      required: true
+  - type: input
+    id: reply
+    attributes:
+      label: Best way to reply (optional)
+      placeholder: "e.g. your LinkedIn profile"

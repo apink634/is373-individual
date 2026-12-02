@@ -17,7 +17,7 @@ Repository: https://github.com/apink634/is373-individual
 
 **Live page:** https://apink634.github.io/is373-individual/portfolio/ · [source](https://github.com/apink634/is373-individual/blob/main/docs/portfolio/index.html)
 
-**What's there:** an introduction, my target direction (AI security), navigation (Direction, Projects, Contact, Project record), five project cards and contact links (LinkedIn, GitHub, résumé).
+**What's there:** an introduction, my target direction (AI security), navigation (Direction, Projects, Contact, Project record), five project cards and contact links (a GitHub contact form, LinkedIn, GitHub). Changed Dec 1: removed the public résumé link after the Dec 1 lecture; people request it through the contact form instead, so my contact details aren't scraped.
 
 **Layout:** Layout B, the project dashboard (a card grid), which I leaned toward at Plan. Each card shows a status label, so unfinished work is visible at a glance.
 
