@@ -17,19 +17,18 @@ Repository: https://github.com/apink634/is373-individual
 
 **Live page:** https://apink634.github.io/is373-individual/portfolio/ · [source](https://github.com/apink634/is373-individual/blob/main/docs/portfolio/index.html)
 
-**What's there:** an introduction, my target direction (AI security), navigation (Direction, Projects, Contact, Project record), five project cards and contact links (a GitHub contact form, LinkedIn, GitHub). Changed Dec 1: removed the public résumé link after the Dec 1 lecture; people request it through the contact form instead, so my contact details aren't scraped.
+**What's there:** an introduction, my target direction (AI security), navigation (Direction, Projects, Contact, Project record), four project cards and contact links (a GitHub contact form, LinkedIn, GitHub). Changed Dec 1: removed the public résumé link after the Dec 1 lecture; people request it through the contact form instead, so my contact details aren't scraped. Changed Dec 2, also from that lecture: featured the RAG app instead of App Studio (it fits my AI security direction and is what I demo), removed the Word Game card (plan stage, nothing to demo), replaced technical jargon with plain wording, and replaced the class-assignment footer.
 
 **Layout:** Layout B, the project dashboard (a card grid), which I leaned toward at Plan. Each card shows a status label, so unfinished work is visible at a glance.
 
-**The career finding that shaped the site:** Brain Co.'s AI Security Engineer (2027 New Grad) posting asks for reliable Python, CI/CD guardrails and LLM-based automation, and says no prior security experience is needed. So the page leads with *tested security work and CI evidence* (App Studio, featured), and the RAG app card shows the LLM project my Plan said I was missing.
+**The career finding that shaped the site:** Brain Co.'s AI Security Engineer (2027 New Grad) posting asks for reliable Python, CI/CD guardrails and LLM-based automation, and says no prior security experience is needed. So the page leads with the LLM project my Plan said I was missing (the RAG app, featured since Dec 2), followed by *tested security work and CI evidence* (App Studio).
 
 | Card | Status shown on the page |
 |---|---|
-| App Studio: accounts with server-enforced roles | Featured, checked with tests and CI (links the 403 admin test) |
-| Diabetes RAG app | Live and checked; links the app, sources page and record (case study not written yet) |
+| Diabetes RAG app | Featured; live and checked; links the app, sources page and record (case study not written yet) |
+| App Studio: accounts with admin-only pages | Checked with tests and CI (links the admin-access test) |
 | Server Studio: HTTPS hosting | Live, short case study only |
-| IS373 group content system | In progress; names my slice (source import, tracking, duplicate checks) and my story 5 review |
-| Word Game | Plan stage, no code yet |
+| IS373 group content system | In progress; names my part (source import, tracking, duplicate checks) and my plan review |
 
 **Checks**
 - Page loads on GitHub Pages: **observed** (2026-11-21).

@@ -65,7 +65,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
     <h1 id="intro-title">I build small web apps that are tested and secure by default.</h1>
     <p class="lede">I'm a second-year Human-Computer Interaction student at NJIT and an Albert Dorman Honors Scholar. I'm aiming for internships and entry-level roles on AI security and security-minded software teams.</p>
     <ul class="tags" aria-label="Skills shown on this page">
-      <li>Python</li><li>FastAPI</li><li>pytest</li><li>GitHub Actions CI</li><li>Docker + Traefik + HTTPS</li><li>Password hashing, CSRF, roles</li><li>RAG (live)</li>
+      <li>Python</li><li>FastAPI</li><li>pytest</li><li>GitHub Actions CI</li><li>Docker and HTTPS hosting</li><li>Secure logins and user roles</li><li>RAG (live)</li>
     </ul>
     <div class="actions">
       <a class="btn" href="#projects">See projects</a>
@@ -78,7 +78,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
   <div class="wrap">
     <h2 id="direction-title">Target direction: AI security</h2>
     <p>I compared medical-AI and AI-security postings on the employers' own pages. I chose AI security because more entry-level roles matched skills I can already show.</p>
-    <p class="note"><strong>The finding that shaped this site:</strong> Brain Co.'s AI Security Engineer (2027 New Grad) posting asks for reliable Python, CI/CD guardrails and LLM-based automation, and says no prior security experience is needed. So this page leads with <em>tested security work and CI evidence</em> instead of job titles. It also adds the hands-on LLM project my research said I was missing: the live RAG app below.</p>
+    <p class="note"><strong>The finding that shaped this site:</strong> Brain Co.'s AI Security Engineer (2027 New Grad) posting asks for reliable Python, CI/CD guardrails and LLM-based automation, and says no prior security experience is needed. So this page leads with the hands-on LLM project my research said I was missing, <em>the live RAG app below</em>, followed by tested security work instead of job titles.</p>
     <p class="meta">Reader: a hiring manager on an AI security or security-minded software team. Full research: <a href="../#1-portfolio--career-research">career research in my project record</a>.</p>
   </div>
 </section>
@@ -87,22 +87,22 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
   <div class="wrap">
     <h2 id="projects-title">Projects</h2>
     <div class="grid">
-      <article class="card featured" aria-labelledby="p-app">
-        <p class="status done">Featured · checked with tests and CI</p>
-        <h3 id="p-app">App Studio: accounts with server-enforced roles</h3>
-        <p>A FastAPI app with signup, login, a private dashboard and an admin area. Passwords are hashed with Argon2, forms are protected against CSRF, login attempts are throttled, and the admin role is checked on the server for every request.</p>
-        <p><strong>Decision:</strong> enforce roles on the server instead of only hiding the Admin link. <strong>Check:</strong> <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">a test shows a regular member gets 403 on admin routes</a>.</p>
-        <p class="meta">Built with an AI coach; I made the decisions, ran the checks and reviewed the code.</p>
-        <div class="links"><a href="https://github.com/apink634/my-app-studio">Repository</a></div>
-      </article>
-
-      <article class="card" aria-labelledby="p-rag">
-        <p class="status done">Live · checked</p>
+      <article class="card featured" aria-labelledby="p-rag">
+        <p class="status done">Featured · live · checked</p>
         <h3 id="p-rag">Diabetes questions answered from MedlinePlus (RAG)</h3>
-        <p>Imports public-domain MedlinePlus summaries, stores them as embeddings plus a small fact graph, and answers questions with links to the exact passages. Emergency questions are sent to 911, not answered.</p>
-        <p><strong>Checks (Nov 21):</strong> 10 of 10 graph facts matched their sources, a repeat import made no duplicates, six test questions (including emergency and not-covered) behaved as expected, and answers survived a restart.</p>
+        <p>Ask a question about diabetes and the app finds matching passages in MedlinePlus health pages, then answers with links to those exact passages. Emergency questions get "call 911," not an answer.</p>
+        <p><strong>Checks (Nov 21):</strong> importing the same pages twice made no duplicates, six test questions (including an emergency and one the sources don't cover) behaved as expected, and answers still worked after a restart.</p>
         <p class="meta">Built with an AI assistant; I chose the sources and questions, deployed it and ran every check. Full case study not written yet.</p>
         <div class="links"><a href="https://rag.anncarlos.me/rag">Live app</a><a href="https://rag.anncarlos.me/rag/sources">Imported sources</a><a href="https://github.com/apink634/my-app-studio">Code</a><a href="../#2-rag-app--technical-research">Record</a></div>
+      </article>
+
+      <article class="card" aria-labelledby="p-app">
+        <p class="status done">Checked with tests and CI</p>
+        <h3 id="p-app">App Studio: accounts with admin-only pages</h3>
+        <p>A web app with sign-up, login, a private dashboard and an admin area. Passwords are stored scrambled (hashed), and the server checks that you're an admin on every admin page.</p>
+        <p><strong>Decision:</strong> check the admin role on the server instead of only hiding the Admin link. <strong>Check:</strong> <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">a test shows a regular member is blocked from admin pages</a>.</p>
+        <p class="meta">Built with an AI coach; I made the decisions, ran the checks and reviewed the code.</p>
+        <div class="links"><a href="https://github.com/apink634/my-app-studio">Repository</a></div>
       </article>
 
       <article class="card" aria-labelledby="p-server">
@@ -117,16 +117,9 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
         <p class="status wip">In progress · team of 3</p>
         <h3 id="p-group">IS373 group content system</h3>
         <p>A shared content workflow built with Bridget and Dhruvi.</p>
-        <p><strong>My part:</strong> I own source import, tracking and duplicate checks (stories 2 and 5). My review of the plan changed story 5: re-importing unchanged content is skipped, and only changed sections are reported and sent back for review. The team added check E7 for it, and I confirmed the revision.</p>
+        <p><strong>My part:</strong> bringing sources into the system, keeping track of them and catching duplicates. When I reviewed the team's plan, I suggested that re-importing a page that hasn't changed should be skipped, and only changed sections should go back for review. The team added that to the plan with a test for it.</p>
         <p class="meta">Building my slice is next; no build work is linked yet.</p>
         <div class="links"><a href="https://github.com/mcbridgeee/is373-group-course-reference">Team repository</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/contributions.md">My contributions</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/issues/1">My review (issue #1)</a></div>
-      </article>
-
-      <article class="card" aria-labelledby="p-word">
-        <p class="status wip">Plan stage · no code yet</p>
-        <h3 id="p-word">Word Game</h3>
-        <p>A small, secure word-guessing game with private player history, planned for IS218.</p>
-        <div class="links"><a href="https://apink634.github.io/word-game/">Plan</a></div>
       </article>
     </div>
   </div>
@@ -145,6 +138,6 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
 </section>
 </main>
 
-<footer><div class="wrap">Portfolio foundation for IS373 Build (November 2026). Unfinished work is labeled on each card.</div></footer>
+<footer><div class="wrap">Ann Carlos · 2026 · Unfinished work is labeled on each card.</div></footer>
 </body>
 </html>
