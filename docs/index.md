@@ -33,11 +33,19 @@ Repository: https://github.com/apink634/is373-individual
 **Checks**
 - Page loads on GitHub Pages: **observed** (2026-11-21).
 - Featured project and its GitHub link visible without scrolling (Layout B's planned check from Plan): **not run** yet.
-- Tabbing reaches every link with a visible focus outline: **not run** yet. (The page has a skip link and a focus outline in its CSS, but I haven't tested it by keyboard.)
+- Tabbing reaches every link with a visible focus outline: **not run** at Build; run at Checked Release (below).
+
+**Checked Release checks (2026-12-02, on the hosted page after the Dec 2 changes, by me)**
+- Every link opened: the menu (Direction, Projects, Contact, Project record), the RAG card (live app, imported sources, code, record), the App Studio test and repository, Server Studio's live app and evidence, the group card (team repository, my contributions, issue #1) and the contact links (GitHub contact form, LinkedIn, GitHub): **observed**, all worked.
+- Keyboard only: Tab showed which link was selected, moved top to bottom in order, and Enter opened a link: **observed**.
+- Phone: readable without zooming and no sideways scrolling: **observed**.
+- Classmate review of the portfolio: **not run** yet; planned for Improve.
 
 **AI assistance:** Claude drafted the page from my Plan outline and career research; I chose the reader, direction and layout and checked that the page loads. The card text describes my own projects.
 
-**Changed / checked / next:** Changed: built and hosted the portfolio foundation in Layout B, with labeled status on every project. Checked: the page loads on GitHub Pages. Next: run the keyboard and above-the-fold checks, write the App Studio case study, and ask a classmate to review.
+**Changed / checked / next (Checked Release):** Changed: after the Dec 1 lecture, replaced the public résumé link with a GitHub contact form, featured the live RAG app, removed the Word Game card and simplified the wording. Checked: links, keyboard and phone on the hosted page (2026-12-02, above). Next: write the RAG case study with screenshots, get a classmate review and act on it.
+
+**Changed / checked / next (Build):** Changed: built and hosted the portfolio foundation in Layout B, with labeled status on every project. Checked: the page loads on GitHub Pages. Next: run the keyboard and above-the-fold checks, write the App Studio case study, and ask a classmate to review.
 
 ### Plan-stage record
 
