@@ -65,7 +65,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
     <h1 id="intro-title">I build small web apps that are tested and secure by default.</h1>
     <p class="lede">I'm a second-year Human-Computer Interaction student at NJIT and an Albert Dorman Honors Scholar. I'm aiming for internships and entry-level roles on AI security and security-minded software teams.</p>
     <ul class="tags" aria-label="Skills shown on this page">
-      <li>Python</li><li>FastAPI</li><li>pytest</li><li>GitHub Actions CI</li><li>Docker + Traefik + HTTPS</li><li>Password hashing, CSRF, roles</li><li>RAG (in progress)</li>
+      <li>Python</li><li>FastAPI</li><li>pytest</li><li>GitHub Actions CI</li><li>Docker + Traefik + HTTPS</li><li>Password hashing, CSRF, roles</li><li>RAG (live)</li>
     </ul>
     <div class="actions">
       <a class="btn" href="#projects">See projects</a>
@@ -78,7 +78,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
   <div class="wrap">
     <h2 id="direction-title">Target direction: AI security</h2>
     <p>I compared medical-AI and AI-security postings on the employers' own pages. I chose AI security because more entry-level roles matched skills I can already show.</p>
-    <p class="note"><strong>The finding that shaped this site:</strong> Brain Co.'s AI Security Engineer (2027 New Grad) posting asks for reliable Python, CI/CD guardrails and LLM-based automation, and says no prior security experience is needed. So this page leads with <em>tested security work and CI evidence</em> instead of job titles. It also adds the hands-on LLM project my research said I was missing: the RAG app below.</p>
+    <p class="note"><strong>The finding that shaped this site:</strong> Brain Co.'s AI Security Engineer (2027 New Grad) posting asks for reliable Python, CI/CD guardrails and LLM-based automation, and says no prior security experience is needed. So this page leads with <em>tested security work and CI evidence</em> instead of job titles. It also adds the hands-on LLM project my research said I was missing: the live RAG app below.</p>
     <p class="meta">Reader: a hiring manager on an AI security or security-minded software team. Full research: <a href="../#1-portfolio--career-research">career research in my project record</a>.</p>
   </div>
 </section>
@@ -97,11 +97,12 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
       </article>
 
       <article class="card" aria-labelledby="p-rag">
-        <p class="status wip">In progress · Build stage</p>
+        <p class="status done">Live · checked</p>
         <h3 id="p-rag">Diabetes questions answered from MedlinePlus (RAG)</h3>
         <p>Imports public-domain MedlinePlus summaries, stores them as embeddings plus a small fact graph, and answers questions with links to the exact passages. Emergency questions are sent to 911, not answered.</p>
-        <p class="meta">Code and tests are written; hosting at rag.anncarlos.me is not live yet. Case study not written yet.</p>
-        <div class="links"><a href="https://github.com/apink634/my-app-studio">Code (in App Studio)</a><a href="../#2-rag-app--technical-research">Plan and checks</a></div>
+        <p><strong>Checks (Nov 21):</strong> 10 of 10 graph facts matched their sources, a repeat import made no duplicates, six test questions (including emergency and not-covered) behaved as expected, and answers survived a restart.</p>
+        <p class="meta">Built with an AI assistant; I chose the sources and questions, deployed it and ran every check. Full case study not written yet.</p>
+        <div class="links"><a href="https://rag.anncarlos.me/rag">Live app</a><a href="https://rag.anncarlos.me/rag/sources">Imported sources</a><a href="https://github.com/apink634/my-app-studio">Code</a><a href="../#2-rag-app--technical-research">Record</a></div>
       </article>
 
       <article class="card" aria-labelledby="p-server">
@@ -113,11 +114,12 @@ footer{padding:28px 0;color:var(--muted);font-size:.9rem}
       </article>
 
       <article class="card" aria-labelledby="p-group">
-        <p class="status wip">In progress · team project</p>
+        <p class="status wip">In progress · team of 3</p>
         <h3 id="p-group">IS373 group content system</h3>
-        <p>A shared content workflow built with my team. My own contribution is recorded in the team's contributions file.</p>
-        <p class="meta">Case study not written yet.</p>
-        <div class="links"><a href="https://github.com/mcbridgeee/is373-group-course-reference">Team repository</a></div>
+        <p>A shared content workflow built with Bridget and Dhruvi.</p>
+        <p><strong>My part:</strong> I own source import, tracking and duplicate checks (stories 2 and 5). My review of the plan changed story 5: re-importing unchanged content is skipped, and only changed sections are reported and sent back for review. The team added check E7 for it, and I confirmed the revision.</p>
+        <p class="meta">Building my slice is next; no build work is linked yet.</p>
+        <div class="links"><a href="https://github.com/mcbridgeee/is373-group-course-reference">Team repository</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/contributions.md">My contributions</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/issues/1">My review (issue #1)</a></div>
       </article>
 
       <article class="card" aria-labelledby="p-word">

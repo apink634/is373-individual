@@ -26,9 +26,9 @@ Repository: https://github.com/apink634/is373-individual
 | Card | Status shown on the page |
 |---|---|
 | App Studio: accounts with server-enforced roles | Featured, checked with tests and CI (links the 403 admin test) |
-| Diabetes RAG app | In progress; case study not written yet |
+| Diabetes RAG app | Live and checked; links the app, sources page and record (case study not written yet) |
 | Server Studio: HTTPS hosting | Live, short case study only |
-| IS373 group content system | In progress; case study not written yet |
+| IS373 group content system | In progress; names my slice (source import, tracking, duplicate checks) and my story 5 review |
 | Word Game | Plan stage, no code yet |
 
 **Checks**
