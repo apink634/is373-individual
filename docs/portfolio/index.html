@@ -96,7 +96,7 @@ h2{font-family:var(--serif); font-weight:700; font-size:clamp(2rem,4.5vw,2.8rem)
 .status.wip{background:#fde7b8; color:#7a4a00}
 .links{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:12px; font-weight:600; font-size:.9rem}
 .links a::after{content:" ↗"}
-.links a[href^="#"]::after,.links a[href^="../"]::after{content:" →"}
+.links a[href^="#"]::after,.links a[href^="../"]::after,.links a[href$=".html"]::after{content:" →"}
 
 /* about */
 .about{background:var(--purple-soft); border-radius:10px; padding:34px; display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center}
@@ -186,7 +186,7 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
           <h3 id="p-rag">DiabetesSourced</h3>
           <p class="desc">Diabetes questions answered only from MedlinePlus. It finds the matching passages first, then answers with links to them. If the pages don't cover it, it says so.</p>
           <p class="checked"><strong>Checked:</strong> no duplicates on re-import, data kept after a restart, honest "not covered" answers.</p>
-          <div class="links"><a href="https://rag.anncarlos.me/rag">Try it</a><a href="https://github.com/apink634/my-app-studio">Code</a><a href="../#2-rag-app--technical-research">How I checked it</a></div>
+          <div class="links"><a href="diabetessourced.html">Read the case study</a><a href="https://rag.anncarlos.me">Try it</a><a href="https://github.com/apink634/my-app-studio">Code</a></div>
         </div>
       </article>
 
