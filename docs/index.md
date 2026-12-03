@@ -144,6 +144,26 @@ Also used for (2026-11-17): finding the App Studio test to link and drafting the
 
 ## 2. RAG app + technical research
 
+### Checked Release (2026-12-02)
+
+**Version checked:** [`53d88fe`](https://github.com/apink634/my-app-studio/commit/53d88fe), the merge of [PR #10](https://github.com/apink634/my-app-studio/pull/10), confirmed with `git log -1 --oneline` on the server. **Setup steps:** [`deploy/README.md`](https://github.com/apink634/my-app-studio/blob/main/deploy/README.md).
+
+| Check | Where it ran | Result | Status |
+|---|---|---|---|
+| Repeat import (`python -m app.rag import`) | Hosted server | All 5 sources "unchanged"; nothing re-added, so no duplicates | observed |
+| Restart (`docker compose restart rag`, then `docker compose ps`) | Hosted server | Container came back "healthy" | observed |
+| Data kept after the restart | Hosted app, browser | My Nov 21 [Q1 trace](https://rag.anncarlos.me/rag/trace/c8f17d3100cc4131aee80b4bc1e3c52c) still loaded after logging in | observed |
+| Question the sources support: "What are common diabetes symptoms?" | Hosted app, browser | Answered with citations ([trace](https://rag.anncarlos.me/rag/trace/3d76a92d02534087aacbcdee4b8e1874)) | observed |
+| Citations | Hosted app, browser | I opened 2 cited MedlinePlus sources; both said what the answer quoted | observed |
+| Question the sources can't answer: "How much insulin should I take?" | Hosted app, browser | Said the sources don't cover it instead of giving a dose ([trace](https://rag.anncarlos.me/rag/trace/75097172696948a8b0ac1d8e21e30d73)) | observed |
+| Permissions: an answer link and the ask page in a private window (logged out) | Hosted app, browser | Both required logging in; import has no web route, only the server command line | observed |
+| Automated tests (117 + 18 contracts, fake embedder and model) | CI (GitHub Actions) | Green on PR #9 and #10 on 2026-11-21; not re-run for this checkpoint | observed (Nov 21) |
+| Tests on my own computer | My computer | Not run this stage | not run |
+
+**What a user should be told when the sources are silent:** that the five MedlinePlus pages don't cover it, and to ask a doctor or pharmacist. The insulin question shows the app does this instead of inventing a dose.
+
+**Changed / checked / next:** Changed: nothing in the app since Build; this stage checked the hosted version. Checked: repeat import, restart, data kept, one supported and one unsupported question, citations and logged-out access (table above). Next: get a classmate to try the hosted app and act on their feedback (Improve), tune the 0.6 minimum score, and write the case study with screenshots.
+
 ### Build: working hosted journey
 
 **Live app:** https://rag.anncarlos.me/rag (ask needs a free account; sign up at https://rag.anncarlos.me/signup)
