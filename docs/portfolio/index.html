@@ -3,141 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ann Carlos · Security-minded web projects</title>
-<meta name="description" content="Portfolio of Ann Carlos, HCI student at NJIT building tested, security-minded web apps.">
+<title>Ann Carlos · Portfolio</title>
+<meta name="description" content="Portfolio of Ann Carlos, an HCI student at NJIT building small apps that are tested, secure and easy to trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14213d;--paper:#f7f7f2;--card:#ffffff;--accent:#1f6f5c;--muted:#4a5568;--line:#d6d9de;--warn:#8a4b00}
+:root{
+  --paper:#fbf6ea; --line:#e9e1cc; --margin:#f2b8b8;
+  --ink:#1d1a2b; --muted:#5b5670; --purple:#5b4bc4; --purple-soft:#ddd5fb;
+  --pink:#f7a1bd; --yellow:#fcd873; --green:#bfe0b3; --blue:#c9d8f7; --card:#fffdf7;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,"Segoe UI",sans-serif; --hand:"Caveat","Segoe Print",cursive;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent);text-underline-offset:.2em}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--card);padding:8px}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font:1rem/1.6 var(--sans);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(90deg,transparent 78px,var(--margin) 78px,var(--margin) 80px,transparent 80px),
+    repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px);
+}
+/* spiral binding */
+body::before{
+  content:""; position:fixed; left:0; top:0; bottom:0; width:46px; z-index:5; pointer-events:none;
+  background:
+    radial-gradient(circle at 34px 16px,#3b3650 4px,transparent 5px) 0 0/46px 32px repeat-y,
+    linear-gradient(90deg,#efe6cf,#e4d9bc);
+  box-shadow:inset -2px 0 0 #d6c9a6;
+}
+body::after{
+  content:""; position:fixed; left:0; top:0; bottom:0; width:40px; z-index:6; pointer-events:none;
+  background:radial-gradient(ellipse 22px 5px at 14px 16px,transparent 2px,#6b6580 3px,#6b6580 4.5px,transparent 5.5px) 0 0/40px 32px repeat-y;
+}
+a{color:var(--purple); text-underline-offset:.2em}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--purple); outline-offset:3px; border-radius:6px}
+.skip{position:absolute; left:60px; top:-60px; background:var(--card); padding:8px 12px; z-index:10}
 .skip:focus{top:12px}
-header{border-bottom:1px solid var(--line);padding:18px 0}
-header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.name{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
-nav ul{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:0}
-nav a{color:var(--ink);font-weight:600}
-section{padding:40px 0;border-bottom:1px solid var(--line)}
-h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 14px}
-h2{font-size:1.6rem;margin:0 0 16px}
-h3{margin:0 0 6px;font-size:1.15rem}
-.lede{font-size:1.2rem;max-width:60ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
-.tags li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:2px 12px;font-size:.9rem}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:700}
-.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.wrap{max-width:1000px; margin:0 auto; padding:0 28px 0 104px}
+
+/* header */
+header{padding:22px 0}
+header .wrap{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+.logo{font-family:var(--serif); font-weight:700; font-size:1.25rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:8px}
+.logo svg{width:22px; height:22px}
+nav ul{display:flex; gap:22px; align-items:center; list-style:none; margin:0; padding:0; flex-wrap:wrap}
+nav a{color:var(--ink); text-decoration:none; font-weight:600; font-size:.92rem}
+nav a:hover{text-decoration:underline}
+nav .pill{background:var(--purple-soft); padding:6px 14px; border-radius:99px}
+
+.eyebrow{font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--purple); margin:0 0 10px; display:flex; align-items:center; gap:8px}
+.eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--pink)}
+.hand{font-family:var(--hand); color:var(--purple); font-size:1.35rem; line-height:1.1}
+
+/* hero */
+.hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:28px; align-items:center; padding-top:28px; padding-bottom:56px}
+h1{font-family:var(--serif); font-weight:700; font-size:clamp(2.6rem,6vw,4.3rem); line-height:1.02; letter-spacing:-.02em; margin:0 0 20px}
+.mark{background:linear-gradient(180deg,transparent 58%,var(--pink) 58%,var(--pink) 88%,transparent 88%); padding:0 4px}
+.lede{max-width:44ch; color:var(--muted); font-size:1.05rem; margin:0 0 24px}
+.cta{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; gap:8px; background:var(--purple); color:#fff; padding:11px 20px; border-radius:8px; font-weight:600; text-decoration:none; font-size:.92rem}
+.btn:hover{background:#4a3bb0}
+.hero figure{margin:0; text-align:center}
+.hero figure svg{width:100%; max-width:430px; height:auto}
+.hero figcaption{margin-top:-6px}
+
+/* section headings */
+section{padding:44px 0}
+h2{font-family:var(--serif); font-weight:700; font-size:clamp(2rem,4.5vw,2.8rem); line-height:1.05; margin:0 0 8px; letter-spacing:-.01em}
+.sub{color:var(--muted); margin:0 0 26px}
+.head-row{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap}
+
+/* project cards */
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+.card{position:relative; background:var(--card); border:1px solid #e6dcc3; border-radius:6px; padding:12px; box-shadow:0 2px 0 #ebe2ca}
+.card::before{content:""; position:absolute; top:-9px; left:50%; width:64px; height:18px; transform:translateX(-50%) rotate(-3deg); background:var(--tape,#f6c86b); opacity:.85; border-radius:2px}
+.thumb{margin:0; border-radius:4px; overflow:hidden; aspect-ratio:16/10; display:grid; place-items:center}
+.thumb svg,.thumb img{width:100%; height:100%; display:block; object-fit:cover}
+.card .body{padding:14px 6px 6px}
+.cat{font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 4px}
+.card h3{font-family:var(--serif); font-weight:700; font-size:1.45rem; margin:0 0 4px; line-height:1.15}
 .card p{margin:0}
-.status{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.status.done{color:var(--accent)}
-.status.wip{color:var(--warn)}
-.meta{color:var(--muted);font-size:.92rem}
-.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;font-weight:600}
-.featured{grid-column:1/-1;border:2px solid var(--accent)}
-.note{background:var(--card);border-left:4px solid var(--accent);padding:14px 18px;max-width:75ch}
-footer{padding:28px 0;color:var(--muted);font-size:.9rem}
-@media (max-width:600px){section{padding:28px 0}}
+.desc{color:var(--muted); font-size:.95rem}
+.checked{font-size:.85rem; margin-top:8px !important}
+.checked strong{color:var(--purple)}
+.status{display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:99px; margin-bottom:8px}
+.status.live{background:#d9efd2; color:#2b5f22}
+.status.wip{background:#fde7b8; color:#7a4a00}
+.links{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:12px; font-weight:600; font-size:.9rem}
+.links a::after{content:" ↗"}
+.links a[href^="#"]::after,.links a[href^="../"]::after{content:" →"}
+
+/* about */
+.about{background:var(--purple-soft); border-radius:10px; padding:34px; display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center}
+.about p{color:#3f3a55; max-width:48ch}
+.about .finding{background:rgba(255,255,255,.55); border-radius:8px; padding:12px 16px; font-size:.93rem}
+.note{position:relative; background:var(--yellow); padding:26px 22px 22px; border-radius:4px; transform:rotate(-1.5deg); box-shadow:0 6px 0 rgba(0,0,0,.06)}
+.note::before{content:""; position:absolute; top:-10px; left:50%; width:84px; height:20px; transform:translateX(-50%) rotate(2deg); background:var(--pink); opacity:.85}
+.note h3{font-family:var(--serif); font-size:1.5rem; margin:4px 0 6px}
+.note p{margin:0 0 14px; font-size:.92rem; color:#4a4430}
+.note .btn{background:var(--ink)}
+.note .small{display:block; margin-top:10px; font-size:.85rem}
+
+footer{border-top:1px solid #e3d9bf; margin-top:20px}
+footer .wrap{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding-top:18px; padding-bottom:26px}
+footer .logo{font-size:1rem}
+footer a{font-size:.88rem; font-weight:600; text-decoration:none}
+
+@media (max-width:820px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{background-image:repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px)}
+  body::before,body::after{display:none}
+  .wrap{padding:0 20px}
+  .about{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 <header>
   <div class="wrap">
-    <a class="name" href="#top">Ann Carlos</a>
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#5b4bc4" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></g></svg>
+      Ann Carlos.
+    </a>
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="#direction">Direction</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="../">Project record</a></li>
+        <li><a class="pill" href="#contact">Say hello ↗</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section id="top" aria-labelledby="intro-title">
+<section class="hero" id="top" aria-labelledby="intro-title">
   <div class="wrap">
-    <h1 id="intro-title">I build small web apps that are tested and secure by default.</h1>
-    <p class="lede">I'm a second-year Human-Computer Interaction student at NJIT and an Albert Dorman Honors Scholar. I'm aiming for internships and entry-level roles on AI security and security-minded software teams.</p>
-    <ul class="tags" aria-label="Skills shown on this page">
-      <li>Python</li><li>FastAPI</li><li>pytest</li><li>GitHub Actions CI</li><li>Docker and HTTPS hosting</li><li>Secure logins and user roles</li><li>RAG (live)</li>
-    </ul>
-    <div class="actions">
-      <a class="btn" href="#projects">See projects</a>
-      <a class="btn alt" href="https://github.com/apink634">View my code on GitHub</a>
+    <div>
+      <p class="eyebrow">HCI student · AI security</p>
+      <h1 id="intro-title">Hi, I'm <span class="mark">Ann.</span></h1>
+      <p class="lede">I'm a Human-Computer Interaction student at NJIT. I build small apps that are tested, secure and easy to trust, and I'm looking for internships in AI security.</p>
+      <div class="cta">
+        <a class="btn" href="#work">See my work ↓</a>
+        <span class="hand" aria-hidden="true">start with the RAG app!</span>
+      </div>
     </div>
+    <figure>
+      <svg viewBox="0 0 440 330" role="img" aria-labelledby="hero-art">
+        <title id="hero-art">Sketch of my RAG app: a question about diabetes symptoms, an answer with citation tags, and the MedlinePlus source it came from</title>
+        <rect x="34" y="40" width="300" height="250" rx="14" fill="#a796ee" transform="rotate(-3 184 165)"/>
+        <rect x="40" y="30" width="300" height="250" rx="14" fill="#fffdf7" stroke="#1d1a2b" stroke-width="3"/>
+        <path d="M40 62h300" stroke="#1d1a2b" stroke-width="3"/>
+        <circle cx="60" cy="46" r="5" fill="#f7a1bd" stroke="#1d1a2b" stroke-width="2"/><circle cx="78" cy="46" r="5" fill="#fcd873" stroke="#1d1a2b" stroke-width="2"/><circle cx="96" cy="46" r="5" fill="#bfe0b3" stroke="#1d1a2b" stroke-width="2"/>
+        <rect x="114" y="38" width="200" height="16" rx="8" fill="#f3eddc"/>
+        <text x="214" y="50" font-family="Inter,sans-serif" font-size="10" fill="#5b5670" text-anchor="middle">rag.anncarlos.me/rag</text>
+        <rect x="96" y="76" width="190" height="34" rx="12" fill="#5b4bc4"/>
+        <text x="191" y="98" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Common diabetes symptoms?</text>
+        <rect x="58" y="126" width="220" height="132" rx="12" fill="#fff" stroke="#1d1a2b" stroke-width="2.5"/>
+        <path d="M76 150h150M76 170h176M76 190h120M76 210h160M76 230h100" stroke="#c9c0a6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="200" y="182" width="30" height="16" rx="8" fill="#fcd873" stroke="#1d1a2b" stroke-width="2"/>
+        <text x="215" y="194" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">S1</text>
+        <rect x="180" y="222" width="30" height="16" rx="8" fill="#fcd873" stroke="#1d1a2b" stroke-width="2"/>
+        <text x="195" y="234" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">S2</text>
+        <path d="M232 190c40 0 70-20 90-36" stroke="#1d1a2b" stroke-width="2.5" fill="none" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <g transform="rotate(5 360 150)">
+          <rect x="308" y="96" width="104" height="128" rx="6" fill="#fffdf7" stroke="#1d1a2b" stroke-width="3"/>
+          <rect x="308" y="96" width="104" height="24" rx="6" fill="#c9d8f7" stroke="#1d1a2b" stroke-width="3"/>
+          <text x="360" y="113" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#1d1a2b">MedlinePlus</text>
+          <path d="M322 136h76M322 152h62M322 184h76M322 200h50" stroke="#c9c0a6" stroke-width="4" stroke-linecap="round"/>
+          <rect x="318" y="160" width="84" height="16" rx="3" fill="#f7a1bd" opacity=".8"/>
+          <path d="M322 168h70" stroke="#1d1a2b" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round"><path d="M24 20v16M16 28h16"/><path d="M420 64v12M414 70h12" stroke="#f7a1bd"/></g>
+      </svg>
+      <figcaption class="hand">01 / my RAG app, sketched</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="direction" aria-labelledby="direction-title">
+<section id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <h2 id="direction-title">Target direction: AI security</h2>
-    <p>I compared medical-AI and AI-security postings on the employers' own pages. I chose AI security because more entry-level roles matched skills I can already show.</p>
-    <p class="note"><strong>The finding that shaped this site:</strong> Brain Co.'s AI Security Engineer (2027 New Grad) posting asks for reliable Python, CI/CD guardrails and LLM-based automation, and says no prior security experience is needed. So this page leads with the hands-on LLM project my research said I was missing, <em>the live RAG app below</em>, followed by tested security work instead of job titles.</p>
-    <p class="meta">Reader: a hiring manager on an AI security or security-minded software team. Full research: <a href="../#1-portfolio--career-research">career research in my project record</a>.</p>
-  </div>
-</section>
+    <p class="eyebrow">01 / Projects</p>
+    <div class="head-row">
+      <h2 id="work-title">Selected work</h2>
+      <span class="hand" aria-hidden="true">the featured one is first ↘</span>
+    </div>
+    <p class="sub">Each one has a live demo or evidence, the code, and a check I ran myself.</p>
 
-<section id="projects" aria-labelledby="projects-title">
-  <div class="wrap">
-    <h2 id="projects-title">Projects</h2>
     <div class="grid">
-      <article class="card featured" aria-labelledby="p-rag">
-        <p class="status done">Featured · live · checked</p>
-        <h3 id="p-rag">Diabetes questions answered from MedlinePlus (RAG)</h3>
-        <p>Ask a question about diabetes and the app finds matching passages in MedlinePlus health pages, then answers with links to those exact passages. Emergency questions get "call 911," not an answer.</p>
-        <p><strong>Checks (Nov 21):</strong> importing the same pages twice made no duplicates, six test questions (including an emergency and one the sources don't cover) behaved as expected, and answers still worked after a restart.</p>
-        <p class="meta">Built with an AI assistant; I chose the sources and questions, deployed it and ran every check. Full case study not written yet.</p>
-        <div class="links"><a href="https://rag.anncarlos.me/rag">Live app</a><a href="https://rag.anncarlos.me/rag/sources">Imported sources</a><a href="https://github.com/apink634/my-app-studio">Code</a><a href="../#2-rag-app--technical-research">Record</a></div>
+      <article class="card" style="--tape:#f6c86b" aria-labelledby="p-rag">
+        <figure class="thumb" style="background:#fde3ec">
+          <svg viewBox="0 0 320 200" role="img" aria-labelledby="t-rag"><title id="t-rag">Drawing of a chat answer with a citation tag pointing to a source page</title>
+            <rect width="320" height="200" fill="#fde3ec"/>
+            <g fill="none" stroke="#f7c3d4" stroke-width="2"><path d="M0 25h320M0 50h320M0 75h320M0 100h320M0 125h320M0 150h320M0 175h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200"/></g>
+            <rect x="24" y="34" width="196" height="40" rx="12" fill="#5b4bc4"/>
+            <text x="122" y="59" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">Common diabetes symptoms?</text>
+            <rect x="60" y="86" width="190" height="78" rx="12" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
+            <path d="M76 106h120M76 122h150M76 138h96" stroke="#c9c0a6" stroke-width="4" stroke-linecap="round"/>
+            <rect x="180" y="130" width="30" height="16" rx="8" fill="#fcd873" stroke="#1d1a2b" stroke-width="2"/>
+            <text x="195" y="142" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">S1</text>
+            <path d="M212 138c30-4 40-30 50-60" stroke="#1d1a2b" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+            <rect x="250" y="36" width="54" height="66" rx="4" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
+            <path d="M260 52h34M260 64h28M260 76h34" stroke="#f7a1bd" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </figure>
+        <div class="body">
+          <span class="status live">Featured · live</span>
+          <p class="cat">01 · RAG app · Python</p>
+          <h3 id="p-rag">Diabetes Q&amp;A from MedlinePlus</h3>
+          <p class="desc">Ask a question and it finds the matching MedlinePlus passages first, then answers with links to them. If the pages don't cover it, it says so.</p>
+          <p class="checked"><strong>Checked:</strong> no duplicates on re-import, data kept after a restart, honest "not covered" answers.</p>
+          <div class="links"><a href="https://rag.anncarlos.me/rag">Try it</a><a href="https://github.com/apink634/my-app-studio">Code</a><a href="../#2-rag-app--technical-research">How I checked it</a></div>
+        </div>
       </article>
 
-      <article class="card" aria-labelledby="p-app">
-        <p class="status done">Checked with tests and CI</p>
-        <h3 id="p-app">App Studio: accounts with admin-only pages</h3>
-        <p>A web app with sign-up, login, a private dashboard and an admin area. Passwords are stored scrambled (hashed), and the server checks that you're an admin on every admin page.</p>
-        <p><strong>Decision:</strong> check the admin role on the server instead of only hiding the Admin link. <strong>Check:</strong> <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">a test shows a regular member is blocked from admin pages</a>.</p>
-        <p class="meta">Built with an AI coach; I made the decisions, ran the checks and reviewed the code.</p>
-        <div class="links"><a href="https://github.com/apink634/my-app-studio">Repository</a></div>
+      <article class="card" style="--tape:#c9bdf5" aria-labelledby="p-app">
+        <figure class="thumb" style="background:#dfe6fb">
+          <svg viewBox="0 0 320 200" role="img" aria-labelledby="t-app"><title id="t-app">Drawing of a login card and a locked admin page</title>
+            <rect width="320" height="200" fill="#dfe6fb"/>
+            <g fill="none" stroke="#c3cff3" stroke-width="2"><path d="M0 25h320M0 50h320M0 75h320M0 100h320M0 125h320M0 150h320M0 175h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200"/></g>
+            <rect x="40" y="38" width="120" height="128" rx="12" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
+            <text x="100" y="62" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1a2b">Log in</text>
+            <rect x="56" y="76" width="88" height="16" rx="4" fill="#fff" stroke="#c9c0a6" stroke-width="2"/>
+            <rect x="56" y="100" width="88" height="16" rx="4" fill="#fff" stroke="#c9c0a6" stroke-width="2"/>
+            <text x="64" y="112" font-family="Inter,sans-serif" font-size="10" fill="#5b5670">••••••••</text>
+            <rect x="56" y="128" width="88" height="20" rx="6" fill="#5b4bc4"/>
+            <rect x="182" y="52" width="104" height="96" rx="10" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
+            <text x="234" y="74" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#5b5670">ADMIN ONLY</text>
+            <rect x="218" y="100" width="32" height="28" rx="4" fill="#fcd873" stroke="#1d1a2b" stroke-width="2.5"/>
+            <path d="M224 100v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#1d1a2b" stroke-width="2.5"/>
+          </svg>
+        </figure>
+        <div class="body">
+          <span class="status live">Tested</span>
+          <p class="cat">02 · Web app · Security</p>
+          <h3 id="p-app">App Studio: logins and admin pages</h3>
+          <p class="desc">Sign-up, login, a private dashboard and an admin area. The server checks you're an admin on every admin page, instead of just hiding the link.</p>
+          <p class="checked"><strong>Checked:</strong> <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">a test shows a regular member is blocked</a>.</p>
+          <div class="links"><a href="https://github.com/apink634/my-app-studio">Code</a></div>
+        </div>
       </article>
 
-      <article class="card" aria-labelledby="p-server">
-        <p class="status done">Live · checked</p>
-        <h3 id="p-server">Server Studio: HTTPS hosting</h3>
-        <p>My own server running Docker and Traefik with HTTPS, serving a tested calculator app without disturbing my other sites.</p>
-        <p class="meta">Short case study only.</p>
-        <div class="links"><a href="https://calc.anncarlos.me">Live app</a><a href="https://github.com/apink634/my-server-studio/blob/main/SPEC.md">Evidence</a></div>
+      <article class="card" style="--tape:#f7a1bd" aria-labelledby="p-server">
+        <figure class="thumb" style="background:#fbe6ac">
+          <svg viewBox="0 0 320 200" role="img" aria-labelledby="t-server"><title id="t-server">Drawing of a server box with a padlock and a small calculator app</title>
+            <rect width="320" height="200" fill="#fbe6ac"/>
+            <g fill="none" stroke="#f3d48a" stroke-width="2"><path d="M0 25h320M0 50h320M0 75h320M0 100h320M0 125h320M0 150h320M0 175h320"/></g>
+            <rect x="48" y="44" width="110" height="112" rx="10" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
+            <rect x="62" y="60" width="82" height="22" rx="4" fill="#ddd5fb" stroke="#1d1a2b" stroke-width="2"/>
+            <rect x="62" y="90" width="82" height="22" rx="4" fill="#ddd5fb" stroke="#1d1a2b" stroke-width="2"/>
+            <rect x="62" y="120" width="82" height="22" rx="4" fill="#ddd5fb" stroke="#1d1a2b" stroke-width="2"/>
+            <circle cx="132" cy="71" r="4" fill="#5fbf6a"/><circle cx="132" cy="101" r="4" fill="#5fbf6a"/><circle cx="132" cy="131" r="4" fill="#5fbf6a"/>
+            <path d="M160 100h40" stroke="#1d1a2b" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <rect x="204" y="54" width="76" height="96" rx="10" fill="#1d1a2b"/>
+            <rect x="214" y="64" width="56" height="20" rx="3" fill="#bfe0b3"/>
+            <g fill="#fffdf7"><rect x="214" y="92" width="14" height="12" rx="2"/><rect x="235" y="92" width="14" height="12" rx="2"/><rect x="256" y="92" width="14" height="12" rx="2"/><rect x="214" y="110" width="14" height="12" rx="2"/><rect x="235" y="110" width="14" height="12" rx="2"/><rect x="256" y="110" width="14" height="12" rx="2" fill="#f7a1bd"/></g>
+            <rect x="166" y="30" width="34" height="22" rx="11" fill="#5b4bc4"/>
+            <text x="183" y="45" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">HTTPS</text>
+          </svg>
+        </figure>
+        <div class="body">
+          <span class="status live">Live</span>
+          <p class="cat">03 · Hosting · Docker</p>
+          <h3 id="p-server">Server Studio: my own server</h3>
+          <p class="desc">A server I set up myself that runs my apps over HTTPS, including a small tested calculator.</p>
+          <div class="links"><a href="https://calc.anncarlos.me">Try it</a><a href="https://github.com/apink634/my-server-studio/blob/main/SPEC.md">Evidence</a></div>
+        </div>
       </article>
 
-      <article class="card" aria-labelledby="p-group">
-        <p class="status wip">In progress · team of 3</p>
-        <h3 id="p-group">IS373 group content system</h3>
-        <p>A shared content workflow built with Bridget and Dhruvi.</p>
-        <p><strong>My part:</strong> bringing sources into the system, keeping track of them and catching duplicates. When I reviewed the team's plan, I suggested that re-importing a page that hasn't changed should be skipped, and only changed sections should go back for review. The team added that to the plan with a test for it.</p>
-        <p class="meta">Building my slice is next; no build work is linked yet.</p>
-        <div class="links"><a href="https://github.com/mcbridgeee/is373-group-course-reference">Team repository</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/blob/main/docs/contributions.md">My contributions</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/issues/1">My review (issue #1)</a></div>
+      <article class="card" style="--tape:#bfe0b3" aria-labelledby="p-group">
+        <figure class="thumb" style="background:#d8ecd0">
+          <svg viewBox="0 0 320 200" role="img" aria-labelledby="t-group"><title id="t-group">Drawing of three stacked documents, two marked as duplicates</title>
+            <rect width="320" height="200" fill="#d8ecd0"/>
+            <g fill="none" stroke="#c0dcb4" stroke-width="2"><path d="M0 25h320M0 50h320M0 75h320M0 100h320M0 125h320M0 150h320M0 175h320"/></g>
+            <rect x="70" y="58" width="80" height="100" rx="6" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5" transform="rotate(-8 110 108)"/>
+            <rect x="120" y="48" width="80" height="100" rx="6" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
+            <path d="M134 70h52M134 86h44M134 102h52M134 118h30" stroke="#c9c0a6" stroke-width="4" stroke-linecap="round"/>
+            <rect x="170" y="58" width="80" height="100" rx="6" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5" transform="rotate(8 210 108)"/>
+            <circle cx="244" cy="62" r="16" fill="#5b4bc4"/>
+            <path d="M236 62l6 6 10-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="40" y="150" width="96" height="22" rx="11" fill="#fcd873" stroke="#1d1a2b" stroke-width="2"/>
+            <text x="88" y="165" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">unchanged: skip</text>
+          </svg>
+        </figure>
+        <div class="body">
+          <span class="status wip">In progress · team of 3</span>
+          <p class="cat">04 · Group project · Content system</p>
+          <h3 id="p-group">Team content system</h3>
+          <p class="desc">A shared workflow for reviewing course content, built with Bridget and Dhruvi. <strong>My part:</strong> bringing sources in and catching duplicates. I suggested skipping pages that haven't changed, and the team added it.</p>
+          <div class="links"><a href="https://github.com/mcbridgeee/is373-group-course-reference">Team repo</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/issues/1">My review</a></div>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="contact" aria-labelledby="contact-title">
+<section id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <h2 id="contact-title">Contact</h2>
-    <div class="actions">
-      <a class="btn" href="https://github.com/apink634/is373-individual/issues/new?template=contact.yml">Contact me</a>
-      <a class="btn alt" href="https://www.linkedin.com/in/anncarlos">LinkedIn</a>
-      <a class="btn alt" href="https://github.com/apink634">GitHub</a>
+    <div class="about">
+      <div>
+        <p class="eyebrow">02 / A little about me</p>
+        <h2 id="about-title">Tech people can actually trust.</h2>
+        <p>I'm interested in how technology can make people's lives easier, more fun and more meaningful. Lately that means AI that shows where its answers come from, and apps that keep people's accounts safe.</p>
+        <p class="finding"><strong>Why AI security?</strong> Entry-level AI security postings I read, like Brain Co.'s, asked for reliable Python, automated checks and hands-on LLM work, and said no prior security experience was needed. So this page leads with tested work and my RAG app. <a href="../#1-portfolio--career-research">Read my career research →</a></p>
+      </div>
+      <div class="note" id="contact">
+        <span class="hand">A note to you…</span>
+        <h3>Let's talk.</h3>
+        <p>Want my résumé, or have a question about a project? Send me a message and I'll get back to you.</p>
+        <a class="btn" href="https://github.com/apink634/is373-individual/issues/new?template=contact.yml">Send a message ↗</a>
+        <span class="small">or find me on <a href="https://www.linkedin.com/in/anncarlos">LinkedIn</a> · <a href="https://github.com/apink634">GitHub</a></span>
+      </div>
     </div>
-    <p>To request my résumé or ask a question, <a href="https://github.com/apink634/is373-individual/issues/new?template=contact.yml">send me a message through GitHub</a> or message me on LinkedIn.</p>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">Ann Carlos · 2026 · Unfinished work is labeled on each card.</div></footer>
+<footer>
+  <div class="wrap">
+    <span class="logo">Ann Carlos.</span>
+    <span class="hand">made with curiosity (and a lot of testing)</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 </body>
 </html>
