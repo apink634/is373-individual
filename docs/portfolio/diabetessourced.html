@@ -172,7 +172,7 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
   <p style="margin-top:20px"><a class="back" href="./#work">← Back to my work</a></p>
   <p class="eyebrow">Case study · RAG app</p>
   <h1 id="cs-title">DiabetesSourced</h1>
-  <p class="lede">A diabetes Q&amp;A app that answers only from MedlinePlus and shows exactly where every answer came from. If its pages don't cover a question, it says so instead of guessing.</p>
+  <p class="lede">A chat that answers diabetes questions only from MedlinePlus and shows exactly where every answer came from. If its pages don't cover a question, it says so instead of guessing.</p>
   <div class="cta"><a class="btn" href="https://rag.anncarlos.me">Try it ↗</a><a href="https://github.com/apink634/my-app-studio">See the code ↗</a><a href="../#2-rag-app--technical-research">Full record →</a></div>
 
   <div class="facts">
@@ -192,7 +192,7 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
 
   <h2>How it works</h2>
   <ol class="steps">
-    <li><b>1. Ask</b>You type a question about diabetes.</li>
+    <li><b>1. Ask</b>You type a question about diabetes in the chat.</li>
     <li><b>2. Search first</b>It finds the passages in 5 MedlinePlus pages that are closest in meaning to your question.</li>
     <li><b>3. Answer from sources</b>The AI writes an answer using only those passages and tags each sentence with its source.</li>
   </ol>
@@ -200,6 +200,9 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
 
   <h2>One decision: search by meaning, plus a map of connections</h2>
   <p>My first guess was to use only <strong>vector search</strong>, which finds passages by meaning, so "always thirsty and tired" still finds the symptoms page. My classmate Bridget asked which test would show anything more was needed. So I added a question that depends on connections, "Which complications are linked to high blood sugar?", and also built a small <strong>graph</strong>: facts like "diabetes → has symptom → increased thirst," each one checked against the sentence it came from.</p>
+
+  <h2>Private accounts</h2>
+  <p>You need an account to ask questions, and your conversation is private: if someone else opens one of your answers, they get "not found." Admin pages are protected <strong>on the server</strong>, not just by hiding the Admin link, because anyone could type the address directly. <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">A test</a> logs in as a regular member and checks they're blocked. I built this part first, in App Studio, before adding the diabetes chat.</p>
 
   <h2>What I checked</h2>
   <table class="checks">
@@ -218,6 +221,9 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
 
   <h2>Why it fits AI security work</h2>
   <p class="callout">An AI Security Engineer posting I researched (Brain Co.) asked for reliable Python, automated checks and LLM-based automation. DiabetesSourced shows all three: Python code with 117 automated tests that run on every change, and an AI that's limited to trusted sources, refuses to guess, and keeps each person's questions private.</p>
+
+  <h2>From search page to chat</h2>
+  <p>At first you asked one question on a form and got a separate answer page. On Dec 3, after hearing my professor say he was looking for chat-style apps, I changed it into a chat: questions and answers in one conversation, source tags you can click, and labels when it can't answer. Each answer still links to the full trace of how it was made. <a href="https://github.com/apink634/my-app-studio/pull/13">PR #13</a>. One limit: each question is answered on its own, so it doesn't remember earlier messages.</p>
 
   <h2>What surprised me</h2>
   <p>I didn't know about RAG before this project. It was interesting to see how it works, and I was surprised by how efficient it is: it searches a small set of trusted pages first instead of relying on everything the AI "remembers."</p>

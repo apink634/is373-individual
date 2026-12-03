@@ -82,6 +82,8 @@ h2{font-family:var(--serif); font-weight:700; font-size:clamp(2rem,4.5vw,2.8rem)
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:22px}
 .card{position:relative; background:var(--card); border:1px solid #e6dcc3; border-radius:6px; padding:12px; box-shadow:0 2px 0 #ebe2ca}
 .card::before{content:""; position:absolute; top:-9px; left:50%; width:64px; height:18px; transform:translateX(-50%) rotate(-3deg); background:var(--tape,#f6c86b); opacity:.85; border-radius:2px}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:center}
+.card.wide .thumb{aspect-ratio:auto;height:100%;max-height:340px}
 .thumb{margin:0; border-radius:4px; overflow:hidden; aspect-ratio:16/10; display:grid; place-items:center}
 .thumb svg,.thumb img{width:100%; height:100%; display:block; object-fit:cover}
 .card .body{padding:14px 6px 6px}
@@ -115,7 +117,7 @@ footer .logo{font-size:1rem}
 footer a{font-size:.88rem; font-weight:600; text-decoration:none}
 
 @media (max-width:820px){
-  .hero .wrap,.about{grid-template-columns:1fr}
+  .hero .wrap,.about,.card.wide{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
 }
 @media (max-width:600px){
@@ -173,47 +175,20 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
       <h2 id="work-title">Selected work</h2>
       <span class="hand" aria-hidden="true">the featured one is first ↘</span>
     </div>
-    <p class="sub">Each one has a live demo or evidence, the code, and a check I ran myself.</p>
+    <p class="sub">Each finished project has a page about it, a live demo, and the code.</p>
 
     <div class="grid">
-      <article class="card" style="--tape:#f6c86b" aria-labelledby="p-rag">
+      <article class="card wide" style="--tape:#f6c86b" aria-labelledby="p-rag">
         <figure class="thumb" style="background:#fde3ec">
           <img src="img/home.jpg" width="1100" height="788" alt="Screenshot of the DiabetesSourced home page: &quot;Questions about diabetes? Get answers you can check.&quot; with a How it works box" loading="lazy">
         </figure>
         <div class="body">
           <span class="status live">Featured · live</span>
-          <p class="cat">01 · RAG app · Python</p>
+          <p class="cat">01 · AI chat app · Python · Security</p>
           <h3 id="p-rag">DiabetesSourced</h3>
-          <p class="desc">Diabetes questions answered only from MedlinePlus. It finds the matching passages first, then answers with links to them. If the pages don't cover it, it says so.</p>
-          <p class="checked"><strong>Checked:</strong> no duplicates on re-import, data kept after a restart, honest "not covered" answers.</p>
+          <p class="desc">A chat that answers diabetes questions only from MedlinePlus. It finds the matching passages first, then answers with links to them, and says so when its pages don't cover a question. Private accounts keep each person's questions to themselves.</p>
+          <p class="checked"><strong>Checked:</strong> no duplicates on re-import, data kept after a restart, honest "not covered" answers, and <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">a test that blocks non-admins from admin pages</a>.</p>
           <div class="links"><a href="diabetessourced.html">Read the case study</a><a href="https://rag.anncarlos.me">Try it</a><a href="https://github.com/apink634/my-app-studio">Code</a></div>
-        </div>
-      </article>
-
-      <article class="card" style="--tape:#c9bdf5" aria-labelledby="p-app">
-        <figure class="thumb" style="background:#dfe6fb">
-          <svg viewBox="0 0 320 200" role="img" aria-labelledby="t-app"><title id="t-app">Drawing of a login card and a locked admin page</title>
-            <rect width="320" height="200" fill="#dfe6fb"/>
-            <g fill="none" stroke="#c3cff3" stroke-width="2"><path d="M0 25h320M0 50h320M0 75h320M0 100h320M0 125h320M0 150h320M0 175h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200"/></g>
-            <rect x="40" y="38" width="120" height="128" rx="12" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
-            <text x="100" y="62" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1a2b">Log in</text>
-            <rect x="56" y="76" width="88" height="16" rx="4" fill="#fff" stroke="#c9c0a6" stroke-width="2"/>
-            <rect x="56" y="100" width="88" height="16" rx="4" fill="#fff" stroke="#c9c0a6" stroke-width="2"/>
-            <text x="64" y="112" font-family="Inter,sans-serif" font-size="10" fill="#5b5670">••••••••</text>
-            <rect x="56" y="128" width="88" height="20" rx="6" fill="#5b4bc4"/>
-            <rect x="182" y="52" width="104" height="96" rx="10" fill="#fffdf7" stroke="#1d1a2b" stroke-width="2.5"/>
-            <text x="234" y="74" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#5b5670">ADMIN ONLY</text>
-            <rect x="218" y="100" width="32" height="28" rx="4" fill="#fcd873" stroke="#1d1a2b" stroke-width="2.5"/>
-            <path d="M224 100v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#1d1a2b" stroke-width="2.5"/>
-          </svg>
-        </figure>
-        <div class="body">
-          <span class="status live">Tested</span>
-          <p class="cat">02 · Accounts · Security</p>
-          <h3 id="p-app">The accounts behind DiabetesSourced</h3>
-          <p class="desc">Sign-up, login, private question history and an admin area, built first in App Studio. The server checks you're an admin on every admin page, instead of just hiding the link.</p>
-          <p class="checked"><strong>Checked:</strong> <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">a test shows a regular member is blocked</a>.</p>
-          <div class="links"><a href="https://github.com/apink634/my-app-studio">Code</a></div>
         </div>
       </article>
 
@@ -237,10 +212,10 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
         </figure>
         <div class="body">
           <span class="status live">Live</span>
-          <p class="cat">03 · Hosting · Docker</p>
+          <p class="cat">02 · Hosting · Docker</p>
           <h3 id="p-server">Server Studio: my own server</h3>
-          <p class="desc">A server I set up myself that runs my apps over HTTPS, including a small tested calculator.</p>
-          <div class="links"><a href="https://calc.anncarlos.me">Try it</a><a href="https://github.com/apink634/my-server-studio/blob/main/SPEC.md">Evidence</a></div>
+          <p class="desc">The server I set up myself. It runs DiabetesSourced, a class calculator and my other sites side by side, each over HTTPS.</p>
+          <div class="links"><a href="server.html">Read more</a><a href="https://calc.anncarlos.me">Try it</a><a href="https://github.com/apink634/my-server-studio">Code</a></div>
         </div>
       </article>
 
@@ -261,7 +236,7 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
         </figure>
         <div class="body">
           <span class="status wip">In progress · team of 3</span>
-          <p class="cat">04 · Group project · Content system</p>
+          <p class="cat">03 · Group project · Content system</p>
           <h3 id="p-group">Team content system</h3>
           <p class="desc">A shared workflow for reviewing course content, built with Bridget and Dhruvi. <strong>My part:</strong> bringing sources in and catching duplicates. I suggested skipping pages that haven't changed, and the team added it.</p>
           <div class="links"><a href="https://github.com/mcbridgeee/is373-group-course-reference">Team repo</a><a href="https://github.com/mcbridgeee/is373-group-course-reference/issues/1">My review</a></div>
