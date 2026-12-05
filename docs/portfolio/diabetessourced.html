@@ -127,10 +127,10 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <style>
-.cs{max-width:760px}
+.cs{max-width:1000px}
 .cs h1{font-size:clamp(2.4rem,6vw,3.8rem)}
 .cs h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-top:44px}
-.cs p,.cs li{max-width:62ch}
+.cs p,.cs li{max-width:75ch}
 .cs .lede{color:var(--muted)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
 .facts div{background:var(--card);border:1px solid #e6dcc3;border-radius:6px;padding:12px 14px;font-size:.9rem}
@@ -139,13 +139,16 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
 .steps li{background:var(--card);border:1px solid #e6dcc3;border-radius:6px;padding:14px;font-size:.93rem}
 .steps b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--purple)}
 .cs .shot img{max-width:100%;transform:rotate(-.6deg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.split .shot{margin:0}
+.split h2{margin-top:0}
 .cs .shot{margin:26px 0 30px}
 .checks{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--card)}
 .checks th,.checks td{border:1px solid #e6dcc3;padding:8px 10px;text-align:left;vertical-align:top}
 .checks th{background:var(--purple-soft)}
 .callout{background:var(--purple-soft);border-radius:8px;padding:16px 18px}
 .back{font-weight:600;text-decoration:none}
-@media (max-width:700px){.facts,.steps{grid-template-columns:1fr}}
+@media (max-width:820px){.facts,.steps,.split{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -181,14 +184,19 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
     <div><strong>When</strong>November–December 2026, IS373 at NJIT</div>
   </div>
 
+
+
+<div class="split" style="margin-top:44px">
+  <div>
+  <h2>Why I built it</h2>
+  <p>I know a lot of people with diabetes, including people in my family, and I'm also doing research on diabetic retinopathy, so the topic felt close to home. Health is also where an AI making things up is most dangerous. A wrong answer about diabetes can hurt someone, so I wanted an app whose answers you can check.</p>
+  <p><strong>Who it's for:</strong> someone newly diagnosed who wants to learn more and see where the information comes from.</p>
+  </div>
   <figure class="shot">
     <img src="img/answer.jpg" width="1100" height="780" alt="DiabetesSourced answering &quot;What are common diabetes symptoms?&quot; Each sentence ends with source tags like [S1] and [S2].">
     <figcaption class="hand">a real answer: every sentence is tagged with its source</figcaption>
   </figure>
-
-  <h2>Why I built it</h2>
-  <p>I know a lot of people with diabetes, including people in my family, and I'm also doing research on diabetic retinopathy, so the topic felt close to home. Health is also where an AI making things up is most dangerous. A wrong answer about diabetes can hurt someone, so I wanted an app whose answers you can check.</p>
-  <p><strong>Who it's for:</strong> someone newly diagnosed who wants to learn more and see where the information comes from.</p>
+</div>
 
   <h2>How it works</h2>
   <ol class="steps">
@@ -204,6 +212,8 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
   <h2>Private accounts</h2>
   <p>You need an account to ask questions, and your conversation is private: if someone else opens one of your answers, they get "not found." Admin pages are protected <strong>on the server</strong>, not just by hiding the Admin link, because anyone could type the address directly. <a href="https://github.com/apink634/my-app-studio/blob/f224075e99493874f7cdd0e8ed880b1104cce5a6/contracts/test_roles.py#L30-L35">A test</a> logs in as a regular member and checks they're blocked. I built this part first, in App Studio, before adding the diabetes chat.</p>
 
+<div class="split" style="margin-top:44px">
+  <div>
   <h2>What I checked</h2>
   <table class="checks">
     <tr><th>Check</th><th>Result</th></tr>
@@ -214,10 +224,12 @@ footer a{font-size:.88rem; font-weight:600; text-decoration:none}
     <tr><td>Open an answer while logged out</td><td>Blocked: answers are private</td></tr>
     <tr><td>Ask something the pages don't cover</td><td>Says so and suggests a professional (below)</td></tr>
   </table>
-  <figure class="shot">
+  </div>
+  <figure class="shot" style="margin:0">
     <img src="img/notcovered.jpg" width="1100" height="610" alt="DiabetesSourced answering &quot;How much insulin should I take?&quot; with: My MedlinePlus sources don't cover that, so I won't guess. Try asking a doctor, nurse or pharmacist." loading="lazy">
     <figcaption class="hand">when the sources are silent, it won't guess</figcaption>
   </figure>
+</div>
 
   <h2>Why it fits AI security work</h2>
   <p class="callout">An AI Security Engineer posting I researched (Brain Co.) asked for reliable Python, automated checks and LLM-based automation. DiabetesSourced shows all three: Python code with 117 automated tests that run on every change, and an AI that's limited to trusted sources, refuses to guess, and keeps each person's questions private.</p>
