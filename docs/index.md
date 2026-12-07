@@ -10,6 +10,7 @@ Repository: https://github.com/apink634/is373-individual
 - [2. RAG app + technical research](#2-rag-app--technical-research)
 
 ---
+- [Improve and hand off (portfolio)](#improve-and-hand-off-portfolio)
 
 ## 1. Portfolio + career research
 
@@ -300,3 +301,33 @@ The question "What are symptoms of diabetes": the MedlinePlus Diabetes health to
 ### AI assistance
 
 Tool: Claude. Used for: checking the MedlinePlus reuse rule and drafting this structure. Verified by me: I checked the links on 2026-11-16.
+
+
+---
+
+## Improve and hand off (portfolio)
+
+**Portfolio:** https://apink634.github.io/is373-individual/portfolio/ (one portfolio for both IS373 and IS218) · **Repository:** https://github.com/apink634/is373-individual · [GitHub](https://github.com/apink634) · [LinkedIn](https://www.linkedin.com/in/anncarlos) · **Résumé:** on request through the portfolio's contact form, so my contact details aren't posted publicly (decided after the Dec 1 lecture)
+
+**Case studies on the page:**
+- **Individual:** [DiabetesSourced](https://apink634.github.io/is373-individual/portfolio/diabetessourced.html), my RAG chat app, which is live.
+- **Group (IS218):** **Bench & Bolt**, the bike repair tracker. It's live, and the card links my own PRs (#11 sign-in, #12 customer side) beside "My part."
+- **Individual (IS218):** **Word Chain**, the word game. It's built and tested and runs locally; the card links its record, code and the review that changed it.
+- **Group (IS373):** the team content system card, with my part named.
+- **Career research:** both are linked from the About section: AI security (IS373) and healthcare AI (IS218).
+
+### Classmate review → change → retry
+
+| Step | What happened | Evidence | Status |
+|---|---|---|---|
+| **Review** (Dec 5) | Shree went through the portfolio and the "Read more" pages. She said it was "easy to follow, concise" with "a clear and unique aesthetic." Her one problem: the "Read more" pages were centered with very large side margins, so they were hard to read and needed a lot of scrolling. | [Issue #3](https://github.com/apink634/is373-individual/issues/3) | observed |
+| **Change** | I widened the content column on the DiabetesSourced and Server Studio pages (760 px to 1000 px) and put each picture beside its text. Lines stay capped at a readable length and stack into one column on phones. | [commit a02b7dd](https://github.com/apink634/is373-individual/commit/a02b7dd) | done |
+| **Check** | At a 1366 px laptop width, the DiabetesSourced page got about 22% shorter (4,511 px to 3,502 px tall), with no sideways scrolling at a 390 px phone width. | same commit | observed |
+| **Retry** (Dec 5) | I asked Shree to look again. She saw the change: "It takes up more of the screen space and there are more visuals." She closed the issue as completed. | [Issue #3](https://github.com/apink634/is373-individual/issues/3) | **observed** |
+| **Also added** (Dec 6) | Combined my IS218 work into this one portfolio: a Bench & Bolt card linking the code I wrote, a Word Chain card, and a link to my IS218 career research. | *(commit)* | done |
+
+### Changed / Checked / Next
+
+- **Changed:** Widened the case-study pages after Shree's review; combined both classes into one portfolio (added Bench & Bolt with my own PRs linked, Word Chain, and my IS218 career research).
+- **Checked:** The DiabetesSourced page is 22% shorter to scroll on a laptop, with no sideways scrolling on a phone; on the retry, Shree confirmed the pages use more of the screen, and she closed issue #3.
+- **Next:** Have a classmate try the new Bench & Bolt and Word Chain cards; build my slice of the IS373 team project and link it from its card; use these same links for the final demo.
