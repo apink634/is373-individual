@@ -312,7 +312,7 @@ Tool: Claude. Used for: checking the MedlinePlus reuse rule and drafting this st
 **Case studies on the page:**
 - **Individual:** [DiabetesSourced](https://apink634.github.io/is373-individual/portfolio/diabetessourced.html), my RAG chat app, which is live.
 - **Group (IS218):** **Bench & Bolt**, the bike repair tracker. It's live, and the card links my own PRs (#11 sign-in, #12 customer side) beside "My part."
-- **Individual (IS218):** **Word Chain**, the word game. It's built and tested and runs locally; the card links its record, code and the review that changed it.
+- **Individual (IS218):** **Word Chain**, the word game. It's built, tested and live at https://word.anncarlos.me; the card links the live game, its record, code and the review that changed it.
 - **Group (IS373):** the team content system card, with my part named.
 - **Career research:** both are linked from the About section: AI security (IS373) and healthcare AI (IS218).
 
